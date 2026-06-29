@@ -1,0 +1,80 @@
+[16:39:31]  Analysis directory: C:\Users\gc276\Documents\TEST_mris\Analyse_ROI_2026-05-21_16-39
+
+============================================================
+[16:39:31]  STEP 1 — Metadaten laden
+============================================================
+[16:39:31]    HC  subjects: 235
+[16:39:31]    MDD subjects: 57
+[16:39:31]    ↳ done in 0.0 s
+
+============================================================
+[16:39:31]  STEP 2 — AAL-Atlas laden
+============================================================
+[16:39:31]    Atlas: 167 Regionen
+[16:39:31]    ↳ done in 0.1 s
+
+============================================================
+[16:39:31]  STEP 3 — Gruppenmaske und ROI-Extraktion
+============================================================
+[16:39:54]    Gruppenmaske: 43,948 Voxel
+[16:39:54]    Regionen in Gruppenmaske: 144
+[16:39:54]    Extrahiere HC ...
+[16:40:03]    Extrahiere MDD ...
+[16:40:05]    Y_hc: (235, 144)   Y_mdd: (57, 144)
+[16:40:05]    ↳ done in 33.8 s
+
+============================================================
+[16:40:05]  STEP 4 — HC-Split und Kovariaten
+============================================================
+[16:40:05]    HC train: 188   HC val: 47   MDD: 57
+[16:40:05]    ↳ done in 0.0 s
+
+============================================================
+[16:40:05]  STEP 5 — Normatives Modell trainieren — 144 Regionen × 188 HC
+============================================================
+[16:40:08]    ↳ done in 3.1 s
+
+============================================================
+[16:40:08]  STEP 6 — Z-Scores berechnen
+============================================================
+[16:40:08]    HC-Val Kalibrierung:
+[16:40:08]      mean = 0.248  (erwartet ≈ 0)
+[16:40:08]      std  = 1.019   (erwartet ≈ 1)
+[16:40:08]      |Z|>1.96 = 5.5%   (erwartet ≈ 5%)
+[16:40:08]    Gespeichert: Z_roi_scores.csv  (57 Patienten × 144 Regionen)
+[16:40:08]    ↳ done in 0.1 s
+
+============================================================
+[16:40:08]  STEP 7 — Abweichungslast und Top-Regionen
+============================================================
+[16:40:08]    Top-5 Regionen mit stärkster Hypo-Abweichung (mittl. Z):
+[16:40:08]      Cuneus_R                                  Z = -1.004
+[16:40:08]      Occipital_Sup_L                           Z = -0.930
+[16:40:08]      Cuneus_L                                  Z = -0.923
+[16:40:08]      Paracentral_Lobule_L                      Z = -0.905
+[16:40:08]      Heschl_R                                  Z = -0.898
+[16:40:08]    Top-5 Regionen mit stärkster Hyper-Abweichung (mittl. Z):
+[16:40:08]      SN_pc_R                                   Z = +0.857
+[16:40:08]      Frontal_Inf_Oper_R                        Z = +0.848
+[16:40:08]      Thal_VA_R                                 Z = +0.821
+[16:40:08]      Parietal_Inf_L                            Z = +0.815
+[16:40:08]      Thal_VA_L                                 Z = +0.795
+[16:40:08]    ↳ done in 0.0 s
+
+============================================================
+[16:40:08]  STEP 8 — Plots erstellen
+============================================================
+[16:40:10]    Gespeichert: roi_overview.png
+[16:40:11]    Gespeichert: roi_regional_means.png
+[16:40:11]    ↳ done in 3.3 s
+
+============================================================
+[16:40:11]  STEP 9 — Fertig
+============================================================
+[16:40:11]    Analyse-Ordner:  C:\Users\gc276\Documents\TEST_mris\Analyse_ROI_2026-05-21_16-39
+[16:40:11]    plots/roi_overview.png         — Kalibrierung + Patientenlast + Heatmap
+[16:40:11]    plots/roi_regional_means.png   — mittl. Z-Score pro Region (alle Patienten)
+[16:40:11]    results/Z_roi_scores.csv       — Z-Scores pro Patient und Region
+[16:40:11]    results/deviation_load_roi.csv — Hypo/Hyper-% pro Patient
+[16:40:11]    results/Y_hc_roi.csv           — ROI-Rohwerte HC
+[16:40:11]    results/Y_mdd_roi.csv          — ROI-Rohwerte MDD

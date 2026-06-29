@@ -1,0 +1,45 @@
+import os
+import numpy as np
+import pcntoolkit as pcn
+from datetime import datetime
+
+# NumPy Patch
+np.asscalar = lambda x: np.asarray(x).item()
+
+# 1. Zeitstempel und Ordner erstellen
+timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M")
+base_dir = f"Analyse_{timestamp}"
+dirs = {
+    "results": os.path.join(base_dir, "results"),
+    "models": os.path.join(base_dir, "models"),
+    "plots": os.path.join(base_dir, "plots")
+}
+
+for d in dirs.values():
+    os.makedirs(d, exist_ok=True)
+
+# 2. Pfade definieren
+resp_file = 'resp_matrix.txt'
+cov_file = 'covariates.txt'
+
+print(f"--- Starte Pipeline: {timestamp} ---")
+
+# 3. PCNtoolkit Schätzung
+pcn.normative.estimate(
+    covfile=cov_file,
+    respfile=resp_file,
+    alg='blr',
+    output_path=dirs["results"],
+    testcov=cov_file, 
+    testresp=resp_file,
+    is_split=False,
+    save=True,
+    nm=f"model_{timestamp}"
+)
+
+# Verschiebe Model-Dateien (da das Toolkit sie oft im results-ordner ablegt)
+for f in os.listdir(dirs["results"]):
+    if f.endswith(".pkl"):
+        os.rename(os.path.join(dirs["results"], f), os.path.join(dirs["models"], f))
+
+print(f"--- Berechnung fertig. Daten in {base_dir} ---")

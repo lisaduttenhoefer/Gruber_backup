@@ -1,0 +1,86 @@
+[15:22:16]  Analysis directory: C:\Users\gc276\Documents\TEST_mris\Analyse_2026-05-20_15-22
+
+============================================================
+[15:22:16]  STEP 1 — Load metadata and validate
+============================================================
+[15:22:16]    HC  in CSV but no folder (64): ['GIG_005', 'GIG_007', 'GIG_009', 'GIG_016', 'GIG_017', 'GIG_021', 'GIG_026', 'GIG_028', 'GIG_029', 'GIG_030', 'GIG_031', 'GIG_043', 'GIG_044', 'GIG_052', 'GIG_059', 'GIG_063', 'GIG_065', 'GIG_067', 'GIG_069', 'GIG_076', 'GIG_078', 'GIG_084', 'GIG_090', 'GIG_092', 'GIG_093', 'GIG_094', 'GIG_099', 'GIG_103', 'GIG_104', 'GIG_108', 'GIG_110', 'GIG_112', 'GIG_113', 'GIG_114', 'GIG_120', 'GIG_135', 'GIG_136', 'GIG_138', 'GIG_139', 'GIG_142', 'GIG_154', 'GIG_162', 'GIG_182', 'GIG_195', 'GIG_199', 'GIG_207', 'GIG_210', 'GIG_212', 'GIG_213', 'GIG_216', 'GIG_231', 'GIG_233', 'GIG_235', 'GIG_252', 'GIG_256', 'GIG_266', 'GIG_270', 'GIG_279', 'GIG_284', 'GIG_290', 'GIG_291', 'GIG_299', 'GIG_300', 'GIG_301']
+[15:22:16]    MDD in CSV but no folder (4): ['D_06', 'D_11', 'D_15', 'D_25']
+[15:22:16]    HC  subjects (final): 235
+[15:22:16]    MDD subjects (final): 57
+[15:22:16]    ↳ done in 0.0 s
+
+============================================================
+[15:22:16]  STEP 2 — Locate imaging files
+============================================================
+[15:22:16]    All files found.
+[15:22:16]    ↳ done in 0.0 s
+
+============================================================
+[15:22:16]  STEP 3 — Build group brain mask
+============================================================
+[15:22:41]    Mask voxels: 43,948
+[15:22:41]    ↳ done in 24.8 s
+
+============================================================
+[15:22:41]  STEP 4 — Extract voxel-wise response matrices
+============================================================
+[15:22:41]    Extracting HC  voxel data (235 subjects)...
+[15:22:44]    HC  matrix: (235, 43948)
+[15:22:44]    Extracting MDD voxel data (57 subjects)...
+[15:22:45]    MDD matrix: (57, 43948)
+[15:22:45]    ↳ done in 3.9 s
+
+============================================================
+[15:22:45]  STEP 5 — Prepare covariate files + HC validation split
+============================================================
+[15:22:45]    HC split — train: 188  val (held-out): 47
+[15:22:52]    HC  train Age — mean: 23.9  range: 19–30
+[15:22:52]    MDD       Age — mean: 35.2  range: 18–58
+[15:22:52]    ⚠ MDD age max (58) exceeds HC train age max (30) — extrapolation for older MDD subjects
+[15:22:52]    ↳ done in 6.7 s
+
+============================================================
+[15:22:52]  STEP 6 — Run normative model
+============================================================
+[15:22:52]    Algorithm: blr   Inscaler: standardize   Outscaler: standardize
+[15:22:52]    Training on 188 HC subjects, 43,948 voxels
+[15:22:52]    Test set: 47 HC-val + 57 MDD = 104 rows
+[15:22:52]    One BLR model per voxel — this may take several minutes ...
+[15:36:31]    Normative model finished in 13.7 min.
+[15:36:31]    ↳ done in 819.7 s
+
+============================================================
+[15:36:31]  STEP 7 — Compute Z-scores and map to NIfTI volumes
+============================================================
+[15:36:40]    NIfTI maps saved: 57 subject maps + 4 group maps
+[15:36:40]    ↳ done in 8.7 s
+
+============================================================
+[15:36:40]  STEP 8 — Save model diagnostic figures
+============================================================
+[15:36:42]    Saved: plots/model_diagnostics.png
+[15:36:42]    HC-val calibration: mean=-0.019  std=1.032  |Z|>1.96: 6.0%  (well-calibrated → ~5%)
+[15:36:42]    MDD Z-score summary: mean=-0.231  std=1.156  skew=0.037
+[15:36:42]    MDD Fraction |Z|>1.96: 9.1%
+[15:36:42]    ↳ done in 2.1 s
+
+============================================================
+[15:36:42]  PIPELINE COMPLETE
+============================================================
+[15:36:42]  
+Results saved in: C:\Users\gc276\Documents\TEST_mris\Analyse_2026-05-20_15-22
+  ├── run.log                  ← this log file
+  ├── results/
+  │   ├── Z_maps/              ← NIfTI Z-score maps (load in FSLeyes / MRIcroGL)
+  │   ├── Models/              ← saved model, reuse with normative.predict()
+  │   ├── Z_estimate.txt       ← raw Z matrix [N_MDD x N_voxels]
+  │   ├── RMSE/Rho/EXPV_estimate.txt
+  │   └── ...
+  └── plots/
+      └── model_diagnostics.png
+
+Next steps:
+  1. Check plots/model_diagnostics.png for model quality
+  2. Inspect group_extreme_frac.nii.gz in your viewer for deviation hotspots
+  3. Run identify_subtypes.py to cluster MDD subjects by their Z-score profiles
+

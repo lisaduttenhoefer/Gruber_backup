@@ -1,0 +1,44 @@
+# Raw MRI data - Datenschutz / zu groß
+Patients_HC/
+Patients_MDD/
+
+# Alte / zwischengespeicherte Outputs
+pcn_fast/
+pcn_results/
+Normative_Project_Output/
+
+# Große Rohdaten-Matrizen im Root-Ordner
+EXPV_estimate.txt
+resp_matrix.txt
+yhat_estimate.txt
+ys2_estimate.txt
+
+# Große Datenmatrizen innerhalb der Analyse-Ordner (>50 MB)
+**/Y_train.txt
+**/Y_test.txt
+**/yhat_estimate.txt
+**/ys2_estimate.txt
+**/Z_estimate.txt
+**/Z_val.txt
+**/resp_HC.txt
+
+# pcn_fast (Python-Umgebung mit torch, zu groß)
+pcn_fast/
+
+# Trainierte Modell-PKLs (sehr viele Dateien bei voxelweiser Analyse, reproduzierbar)
+**/NM_*.pkl
+
+# Individuelle Patienten-Z-Maps (Datenschutz)
+**/Z_D_*.nii.gz
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
